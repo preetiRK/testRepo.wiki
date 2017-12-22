@@ -66,15 +66,37 @@ _**General Notes:**_
     cd envoy
 ```
 
- Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
-```bash
-    cd /<source_root>/
-    wget https://github.com/jnr/jffi/archive/master.zip -O master.zip
-    unzip master.zip 
-    cd jffi-master
-    ant
-```
-#### 1.4) Copy libjffi-1.2.so to Logstash folder
+* Modify files mentioned below   
+* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/gen.go`
+
+    ```diff
+    @@ -58,7 +58,7 @@ func genzsys() error {
+    switch {
+    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
+           b = bytes.Replace(b, []byte("package ipv4\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv4\n"), 1)
+    -   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH         == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
+    +   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
+                b = bytes.Replace(b, []byte("package ipv4\n"), []byte("//     +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv4\n"), 1)
+            }
+            b, err = format.Source(b)
+    ```
+	
+* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
+	
+    ```diff
+	@@ -58,7 +58,7 @@ func genzsys() error {
+	switch {
+    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
+           b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv6\n"), 1)
+	-  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
+	+  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
+                b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
+        }
+        b, err = format.Source(b)
+  ```
+
+ 
+#### 1.5) Copy libjffi-1.2.so to Logstash folder
 ```bash
     cd /<source_root>/
     mkdir logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux
