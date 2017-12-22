@@ -62,23 +62,19 @@ _**General Notes:**_
     cd /<source_root>/
     wget https://github.com/envoyproxy/envoy/archive/e593fedc3232fbb694f3ec985567a2c7dff05212.zip
     unzip e593fedc3232fbb694f3ec985567a2c7dff05212.zip
-    mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy
-    cd envoy
+    mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy    
 ```
 
 * Modify files mentioned below   
-* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/gen.go`
+  Edit file `/<source_root>/envoy/ci/build_container/build_recipes/backward.sh` as per the diff:
 
     ```diff
-    @@ -58,7 +58,7 @@ func genzsys() error {
-    switch {
-    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
-           b = bytes.Replace(b, []byte("package ipv4\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv4\n"), 1)
-    -   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH         == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
-    +   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
-                b = bytes.Replace(b, []byte("package ipv4\n"), []byte("//     +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv4\n"), 1)
-            }
-            b, err = format.Source(b)
+    @@ -6,4 +6,5 @@ VERSION=1.3
+
+				 wget -O backward-cpp-$VERSION.tar.gz https://github.com/bombela/backward-cpp/archive/v$VERSION.tar.gz
+				 tar xf backward-cpp-$VERSION.tar.gz
+				+sed -i '/uctx->uc_mcontext.regs->nip/a \#elif defined(__s390x__)\n\                error_addr = reinterpret_cast<void*>(uctx->uc_mcontext.psw.addr);' backward-cpp-$VERSION/backward.hpp
+				 cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
     ```
 	
 * Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
