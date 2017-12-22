@@ -180,13 +180,16 @@ _**General Notes:**_
 * Edit file `/<source_root>/proxy/Makefile`:
 
     ```diff    	
-        @@ -34,7 +34,7 @@ clean:       
+	@@ -34,7 +34,7 @@ clean:
+			@bazel clean
 
-        test:
-        -@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
-        +@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  
-        test_envoy:
-        @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
+	 test:
+	-       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
+	+       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only
+
+	 test_envoy:
+			@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
+
     ```
 
 #### 1.6) Build istio/proxy
