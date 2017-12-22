@@ -71,10 +71,10 @@ _**General Notes:**_
     ```diff
     @@ -6,4 +6,5 @@ VERSION=1.3
 
-				 wget -O backward-cpp-$VERSION.tar.gz https://github.com/bombela/backward-cpp/archive/v$VERSION.tar.gz
-				 tar xf backward-cpp-$VERSION.tar.gz
-				+sed -i '/uctx->uc_mcontext.regs->nip/a \#elif defined(__s390x__)\n\                error_addr = reinterpret_cast<void*>(uctx->uc_mcontext.psw.addr);' backward-cpp-$VERSION/backward.hpp
-				 cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
+	wget -O backward-cpp-$VERSION.tar.gz https://github.com/bombela/backward-cpp/archive/v$VERSION.tar.gz
+	tar xf backward-cpp-$VERSION.tar.gz
+	+sed -i '/uctx->uc_mcontext.regs->nip/a \#elif defined(__s390x__)\n\                error_addr = reinterpret_cast<void*>(uctx->uc_mcontext.psw.addr);' backward-cpp-$VERSION/backward.hpp
+	cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
     ```
 	
 * Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
