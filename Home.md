@@ -12,7 +12,9 @@ _**General Notes:**_
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Install dependencies
+## Step 1: Building and installing Istio/Proxy
+#### 1.1) Install dependencies
+
 
  *	RHEL (7.1, 7.2, 7.3, 7.4)
 
@@ -25,7 +27,31 @@ _**General Notes:**_
 	sudo apt-get update
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
 	```			
-	
+
+#### 1.2)  Build Bazel
+
+* Download Bazel 
+  ```shell
+   cd /<source_root>/
+   mkdir bazel && cd bazel
+   wget https://github.com/bazelbuild/bazel/releases/download/0.8.0/bazel-0.8.0-dist.zip
+   unzip bazel-0.8.0-dist.zip
+   chmod -R +w .
+  ```
+
+* Build Bazel
+
+  ```shell
+  bash ./compile.sh
+  export PATH=$PATH:/<source_root>/bazel/output/
+  ```  
+
+  _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space `, add below java options in `scripts/bootstrap/compile.sh`:_  
+
+  ```diff
+  - run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
+  + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
+  ```  	
   
 #### 1.2) Set Environment Variables
       
