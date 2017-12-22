@@ -207,18 +207,20 @@ Edit file `/<source_root>/proxy/Makefile` as per the diff:
 
        test_envoy:
     ```
-#### 1.7) Build istio/proxy
+## Step 2: Build istio/proxy
 ```bash
 cd /<source_root>/proxy
 make build
 ```
 
-## Step 2:  Execute Test Suite (Optional)
+## Step 3:  Execute Test Suite (Optional)
 ```bash
-cd /<source_root>/logstash-5.6.1
-bin/logstash -V
+cd /<source_root>/proxy
+make test
 ```
 
 ## References:
 
-[logstash](https://www.elastic.co/products/logstash)
+https://github.com/istio/proxy
+https://github.com/istio/istio/blob/master/DEV-GUIDE.md
+
