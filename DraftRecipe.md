@@ -200,14 +200,6 @@ cd /<source_root>/proxy
 make build
 ```
 _**Note:** Build might fail with following error. Rerun the build without doing make clean._  
-
-
-## Step 2:  Execute Test Suite (Optional)
-```bash
-cd /<source_root>/proxy
-make test
-```
-_**Note:** While running the test suite, some test cases might fail. Rerun them._  
 ```bash
 DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:20:5: Fetching external dependencies...
 DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:26:5:
@@ -220,6 +212,14 @@ INFO: Elapsed time: 697.338s
 Makefile:25: recipe for target 'build' failed
 make: *** [build] Error 1
 ```
+
+
+## Step 2:  Execute Test Suite (Optional)
+```bash
+cd /<source_root>/proxy
+make test
+```
+_**Note:** While running the test suite, some test cases might fail. Rerun them._  
 
 ## References:
 
