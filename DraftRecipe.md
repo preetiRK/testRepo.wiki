@@ -54,8 +54,7 @@ _**General Notes:**_
     mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy    
 ```
 
-* Modify files mentioned below   
-  Edit file `/<source_root>/envoy/ci/build_container/build_recipes/backward.sh` as per the diff:
+* Edit file `/<source_root>/envoy/ci/build_container/build_recipes/backward.sh`:
 
     ```diff
     @@ -6,4 +6,5 @@ VERSION=1.3
@@ -66,7 +65,7 @@ _**General Notes:**_
 	cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
     ```
 	
-   Edit file `/<source_root>/envoy/ci/build_container/build_recipes/boringssl.sh` as per the diff:
+* Edit file `/<source_root>/envoy/ci/build_container/build_recipes/boringssl.sh`:
 	
     ```diff
 	@@ -7,6 +7,8 @@ COMMIT=68f84f5c40644e029ed066999448696b01caba7a  # chromium-60.0.3112.78
@@ -79,7 +78,7 @@ _**General Notes:**_
 	   -DCMAKE_C_FLAGS:STRING="${CFLAGS} ${CPPFLAGS}" \
 	   -DCMAKE_BUILD_TYPE=RelWithDebInfo .  
     ```
-   Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh` as per the diff:
+* Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh` as per the diff:
 	
     ```diff
 	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
@@ -95,7 +94,7 @@ _**General Notes:**_
 	+git checkout v2.1
 
     ```
-  Edit file `/<source_root>/envoy/source/exe/signal_action.cc` as per the diff:
+* Edit file `/<source_root>/envoy/source/exe/signal_action.cc`:
 
     ```diff    	
 	@@ -18,6 +18,8 @@ void SignalAction::sigHandler(int sig, siginfo_t* info, void* context) {
@@ -117,8 +116,7 @@ _**General Notes:**_
     cd rules_go 
     git checkout 0.8.0
 ```
-* Modify file mentioned below   
-  Edit file `/<source_root>/rules_go/go/private/rules/stdlib.bzl` as per the diff:
+* Edit file `/<source_root>/rules_go/go/private/rules/stdlib.bzl`:
 
     ```diff
    	@@ -59,7 +59,7 @@ def _stdlib_impl(ctx):
@@ -137,8 +135,7 @@ _**General Notes:**_
     git clone https://github.com/istio/proxy.git
     cd proxy && git checkout 0.4.0
 ```
-* Modify files mentioned below   
-  Edit file `/<source_root>/proxy/WORKSPACE` as per the diff:
+* Edit file `/<source_root>/proxy/WORKSPACE`:
    _**Note:** Substitute for /<source_root>/ in the below diff._  
 
     ```diff
@@ -183,17 +180,19 @@ _**General Notes:**_
 	+ path = "/<source_root>/rules_go",
 	 ) 
     ```
-Edit file `/<source_root>/proxy/Makefile` as per the diff:
 
-    ```diff
-       @@ -34,7 +34,7 @@ clean:
-       test:
-       -       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
-       +       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  --
-       test_verbose_timeout_warnings
+* Edit file `/<source_root>/proxy/Makefile`:
 
-       test_envoy:
+    ```diff    	
+        @@ -34,7 +34,7 @@ clean:       
+
+        test:
+        -@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
+        +@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  
+        test_envoy:
+        @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
     ```
+
 #### 1.6) Build istio/proxy
 ```bash
 cd /<source_root>/proxy
