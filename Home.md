@@ -129,20 +129,91 @@ _**General Notes:**_
     git checkout 0.8.0
 ```
 * Modify file mentioned below   
-  Edit file `/<source_root>/rules_go/ci/build_container/build_recipes/backward.sh` as per the diff:
+  Edit file `/<source_root>/rules_go/go/private/rules/stdlib.bzl` as per the diff:
 
     ```diff
    	@@ -59,7 +59,7 @@ def _stdlib_impl(ctx):
-		   "GOOS": ctx.attr.goos,
-		   "GOARCH": ctx.attr.goarch,
-		   "CGO_ENABLED": "1" if ctx.attr.cgo else "0",
-	-      "CC": cc_path,
-	+      "CC": "/usr/bin/gcc",
-		   "CXX": cc_path,
-		   "COMPILER_PATH": linker_path
-	   }
+	"GOOS": ctx.attr.goos,
+	"GOARCH": ctx.attr.goarch,
+	"CGO_ENABLED": "1" if ctx.attr.cgo else "0",
+	-"CC": cc_path,
+	+"CC": "/usr/bin/gcc",
+	"CXX": cc_path,
+	"COMPILER_PATH": linker_path
+	}
     ```
-## Step 2: Run Logstash
+#### 1.6) Download source code of istio/proxy
+```bash
+    cd /<source_root>/
+    git clone https://github.com/istio/proxy.git
+    cd proxy && git checkout 0.4.0
+```
+* Modify files mentioned below   
+  Edit file `/<source_root>/proxy/WORKSPACE` as per the diff:
+   Note: Substitute for /<source_root>/ in the below diff
+
+    ```diff
+	@@ -34,12 +34,17 @@ bind(
+        actual = "//external:ssl",
+        )
+	-ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
+	+#ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
+
+	-http_archive(
+	-    name = "envoy",
+	-    strip_prefix = "envoy-" + ENVOY_SHA,
+	-    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
+	+#http_archive(
+	+#    name = "envoy",
+	+#    strip_prefix = "envoy-" + ENVOY_SHA,
+	+#    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
+	+#)
+	+
+	+local_repository(
+	+  name = "envoy",
+	+  path = "/<source_root>/envoy",
+	 )
+
+	 load("@envoy//bazel:repositories.bzl", "envoy_dependencies")
+	@@ -54,10 +59,15 @@ load("@envoy_api//bazel:repositories.bzl", "api_dependencies")
+
+	 api_dependencies()
+
+	-git_repository(
+	-    name = "io_bazel_rules_go",
+	-    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
+	-    remote = "https://github.com/bazelbuild/rules_go.git",
+	+#git_repository(
+	+#    name = "io_bazel_rules_go",
+	+#    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
+	+#    remote = "https://github.com/bazelbuild/rules_go.git",
+	+#)
+	+
+	+local_repository(
+	+ name = "io_bazel_rules_go",
+	+ path = "/<source_root>/rules_go",
+	 ) 
+    ```
+Edit file `/<source_root>/proxy/Makefile` as per the diff:
+
+    ```diff
+   @@ -34,7 +34,7 @@ clean:
+        @bazel clean
+
+       test:
+       -       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
+       +       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  --
+       test_verbose_timeout_warnings
+
+       test_envoy:
+    ```
+#### 1.7) Build istio/proxy
+```bash
+cd /<source_root>/proxy
+make build
+```
+
+## Step 2:  Execute Test Suite (Optional)
 ```bash
 cd /<source_root>/logstash-5.6.1
 bin/logstash -V
