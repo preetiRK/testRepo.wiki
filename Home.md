@@ -12,7 +12,7 @@ _**General Notes:**_
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building and installing Istio/Proxy
+## Step 1: Building Istio/Proxy
 #### 1.1) Install dependencies
 
 
@@ -207,13 +207,13 @@ Edit file `/<source_root>/proxy/Makefile` as per the diff:
 
        test_envoy:
     ```
-## Step 2: Build istio/proxy
+#### 1.7) Build istio/proxy
 ```bash
 cd /<source_root>/proxy
 make build
 ```
 
-## Step 3:  Execute Test Suite (Optional)
+## Step 2:  Execute Test Suite (Optional)
 ```bash
 cd /<source_root>/proxy
 make test
