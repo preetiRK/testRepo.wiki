@@ -108,11 +108,7 @@ _**General Notes:**_
     ```
   Edit file `/<source_root>/envoy/source/exe/signal_action.cc` as per the diff:
 
-    ```diff
-    	diff --git a/source/exe/signal_action.cc b/source/exe/signal_action.cc
-	index 74857a6..ea64125 100644
-	--- a/source/exe/signal_action.cc
-	+++ b/source/exe/signal_action.cc
+    ```diff    	
 	@@ -18,6 +18,8 @@ void SignalAction::sigHandler(int sig, siginfo_t* info, void* context) {
 		 error_pc = reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_RIP]);
 	 #elif defined(__APPLE__) && defined(__x86_64__)
@@ -125,12 +121,27 @@ _**General Notes:**_
 
     ```
  
-#### 1.5) Copy libjffi-1.2.so to Logstash folder
+#### 1.5) Download source code of rules_go
 ```bash
     cd /<source_root>/
-    mkdir logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux
-    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
+    git clone https://github.com/bazelbuild/rules_go.git
+    cd rules_go 
+    git checkout 0.8.0
 ```
+* Modify file mentioned below   
+  Edit file `/<source_root>/rules_go/ci/build_container/build_recipes/backward.sh` as per the diff:
+
+    ```diff
+   	@@ -59,7 +59,7 @@ def _stdlib_impl(ctx):
+		   "GOOS": ctx.attr.goos,
+		   "GOARCH": ctx.attr.goarch,
+		   "CGO_ENABLED": "1" if ctx.attr.cgo else "0",
+	-      "CC": cc_path,
+	+      "CC": "/usr/bin/gcc",
+		   "CXX": cc_path,
+		   "COMPILER_PATH": linker_path
+	   }
+    ```
 ## Step 2: Run Logstash
 ```bash
 cd /<source_root>/logstash-5.6.1
