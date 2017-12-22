@@ -53,19 +53,17 @@ _**General Notes:**_
   + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
   ```  	
   
-#### 1.2) Set Environment Variables
+#### 1.3) Set Environment Variables
       
-```bash  
-    export JAVA_HOME=<path to java>
-    export PATH=$JAVA_HOME/bin:$PATH
-    export PATH=$ANT_HOME/bin:$PATH  # for RHEL 6.9 and SLES 11 SP4
-``` 
-#### 1.3) Download source code of Logstash
+
+#### 1.4) Download source code of Envoy
 
 ```bash
     cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-5.6.1.zip
-    unzip -u logstash-5.6.1.zip
+    wget https://github.com/envoyproxy/envoy/archive/e593fedc3232fbb694f3ec985567a2c7dff05212.zip
+    unzip e593fedc3232fbb694f3ec985567a2c7dff05212.zip
+    mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy
+    cd envoy
 ```
 
  Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
