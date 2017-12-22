@@ -81,14 +81,12 @@ _**General Notes:**_
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh` as per the diff:
 	
     ```diff
-	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	-tar xf LuaJIT-"$VERSION".tar.gz
-	-cd LuaJIT-"$VERSION"
-	
-	+#wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	+#tar xf LuaJIT-"$VERSION".tar.gz
-	+#cd LuaJIT-"$VERSION"
+	-#VERSION=2.0.5
 
+        -wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
+	-tar xf LuaJIT-"$VERSION".tar.gz
+	-cd LuaJIT-"$VERSION"	
+	
 	+git clone https://github.com/linux-on-ibm-z/LuaJIT.git
 	+cd LuaJIT
 	+git checkout v2.1
