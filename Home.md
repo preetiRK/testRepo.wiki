@@ -77,19 +77,35 @@ _**General Notes:**_
 	cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
     ```
 	
-* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
+   Edit file `/<source_root>/envoy/ci/build_container/build_recipes/boringssl.sh` as per the diff:
 	
     ```diff
-	@@ -58,7 +58,7 @@ func genzsys() error {
-	switch {
-    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
-           b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv6\n"), 1)
-	-  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
-	+  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
-                b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
-        }
-        b, err = format.Source(b)
-  ```
+	@@ -7,6 +7,8 @@ COMMIT=68f84f5c40644e029ed066999448696b01caba7a  # chromium-60.0.3112.78
+	 git clone https://boringssl.googlesource.com/boringssl
+	 cd boringssl
+	 git reset --hard $COMMIT
+	+sed -i '/OPENSSL_PNACL/a \#elif defined(__s390x__)\n\#define OPENSSL_64_BIT' include/openssl/base.h
+	+sed -i '/set(ARCH "ppc64le")/a \elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "s390x")\n\  set(ARCH "s390x")' CMakeLists.txt
+	 cmake -DCMAKE_CXX_FLAGS:STRING="${CXXFLAGS} ${CPPFLAGS}" \
+	   -DCMAKE_C_FLAGS:STRING="${CFLAGS} ${CPPFLAGS}" \
+	   -DCMAKE_BUILD_TYPE=RelWithDebInfo .  
+    ```
+   Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh` as per the diff:
+	
+    ```diff
+	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
+	-tar xf LuaJIT-"$VERSION".tar.gz
+	-cd LuaJIT-"$VERSION"
+	
+	+#wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
+	+#tar xf LuaJIT-"$VERSION".tar.gz
+	+#cd LuaJIT-"$VERSION"
+
+	+git clone https://github.com/linux-on-ibm-z/LuaJIT.git
+	+cd LuaJIT
+	+git checkout v2.1
+
+    ```
 
  
 #### 1.5) Copy libjffi-1.2.so to Logstash folder
