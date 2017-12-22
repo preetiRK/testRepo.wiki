@@ -106,7 +106,24 @@ _**General Notes:**_
 	+git checkout v2.1
 
     ```
+  Edit file `/<source_root>/envoy/source/exe/signal_action.cc` as per the diff:
 
+    ```diff
+    	diff --git a/source/exe/signal_action.cc b/source/exe/signal_action.cc
+	index 74857a6..ea64125 100644
+	--- a/source/exe/signal_action.cc
+	+++ b/source/exe/signal_action.cc
+	@@ -18,6 +18,8 @@ void SignalAction::sigHandler(int sig, siginfo_t* info, void* context) {
+		 error_pc = reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_RIP]);
+	 #elif defined(__APPLE__) && defined(__x86_64__)
+		 error_pc = reinterpret_cast<void*>(ucontext->uc_mcontext->__ss.__rip);
+	+#elif defined(__s390x__)
+	+    error_pc =  reinterpret_cast<void*>(ucontext->uc_mcontext.psw.addr);
+	 #else
+	 #warning "Please enable and test PC retrieval code for your arch in signal_action.cc"
+	 // x86 Classic: reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_EIP]);
+
+    ```
  
 #### 1.5) Copy libjffi-1.2.so to Logstash folder
 ```bash
