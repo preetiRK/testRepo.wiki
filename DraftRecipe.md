@@ -199,6 +199,8 @@ Edit file `/<source_root>/proxy/Makefile` as per the diff:
 cd /<source_root>/proxy
 make build
 ```
+_**Note:** Build might fail with following error. Rerun the build without doing make clean._  
+
 
 ## Step 2:  Execute Test Suite (Optional)
 ```bash
@@ -206,7 +208,18 @@ cd /<source_root>/proxy
 make test
 ```
 _**Note:** While running the test suite, some test cases might fail. Rerun them._  
-
+```bash
+DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:20:5: Fetching external dependencies...
+DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:26:5:
+DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:27:5: Timed out; also encountered an error while attempting to retrieve output.
+DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:28:5: External dep build exited with return code: 256.
+DEBUG: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:30:9:  External dependency build failed, check above log for errors and ensure all prerequisites at https://github.com/envoyproxy/envoy/blob/master/bazel/README.md#quick-start-bazel-build-for-developers are met.
+ERROR: /home/test/.cache/bazel/_bazel_test/c6bcd29c0eae8b7d416d5d709f130283/external/envoy/bazel/repositories.bzl:232:13: no such package '@envoy_deps//': External dep build failed and referenced by '//external:tcmalloc_and_profiler'.
+ERROR: Analysis of target '//src/envoy/auth:envoy' failed; build aborted: Loading failed.
+INFO: Elapsed time: 697.338s
+Makefile:25: recipe for target 'build' failed
+make: *** [build] Error 1
+```
 
 ## References:
 
