@@ -139,29 +139,25 @@ _**General Notes:**_
    _**Note:** Substitute for /<source_root>/ in the below diff._  
 
     ```diff
-	@@ -34,12 +34,17 @@ bind(
-        actual = "//external:ssl",
-        )
-	-ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
-	+#ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
+	@@ -34,13 +34,10 @@ bind(
+		 actual = "//external:ssl",
+	 )
 
+	-ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
+	-
 	-http_archive(
 	-    name = "envoy",
 	-    strip_prefix = "envoy-" + ENVOY_SHA,
 	-    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
-	+#http_archive(
-	+#    name = "envoy",
-	+#    strip_prefix = "envoy-" + ENVOY_SHA,
-	+#    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
-	+#)
-	+
+	-)
 	+local_repository(
 	+  name = "envoy",
-	+  path = "/<source_root>/envoy",
-	 )
+	+  path = "/test/home/envoy",
+	+ )
 
 	 load("@envoy//bazel:repositories.bzl", "envoy_dependencies")
-	@@ -54,10 +59,15 @@ load("@envoy_api//bazel:repositories.bzl", "api_dependencies")
+
+	@@ -54,11 +51,10 @@ load("@envoy_api//bazel:repositories.bzl", "api_dependencies")
 
 	 api_dependencies()
 
@@ -169,16 +165,16 @@ _**General Notes:**_
 	-    name = "io_bazel_rules_go",
 	-    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
 	-    remote = "https://github.com/bazelbuild/rules_go.git",
-	+#git_repository(
-	+#    name = "io_bazel_rules_go",
-	+#    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
-	+#    remote = "https://github.com/bazelbuild/rules_go.git",
-	+#)
-	+
+	-)
 	+local_repository(
 	+ name = "io_bazel_rules_go",
 	+ path = "/<source_root>/rules_go",
-	 ) 
+	+)
+
+	 load("@mixerapi_git//:api_dependencies.bzl", "mixer_api_for_proxy_dependencies")
+	 mixer_api_for_proxy_dependencies()
+
+
     ```
 
 * Edit file `/<source_root>/proxy/Makefile`:
