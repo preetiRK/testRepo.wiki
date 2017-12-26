@@ -40,7 +40,7 @@ _**General Notes:**_
       On SLES or RHEL perfom this extra step. cd to the directory where gcc is installed, usually cd /usr/bin, then execute
       sudo ln gcc s390x-linux-gnu-gcc
 	```	
-	
+#### 1.3) export JAVA_HOME for rhel and sles	
 
 #### 1.2)  Build Bazel
 
@@ -100,7 +100,7 @@ _**General Notes:**_
 	   -DCMAKE_C_FLAGS:STRING="${CFLAGS} ${CPPFLAGS}" \
 	   -DCMAKE_BUILD_TYPE=RelWithDebInfo .  
     ```
-* Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh` as per the diff:
+* Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh`:
 	
     ```diff
 	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
@@ -130,7 +130,7 @@ _**General Notes:**_
 	 // x86 Classic: reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_EIP]);
 
     ```
-* Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES 12 SP2, 12 SP3) //TODO SLES 12 SP1 not tested yet
+* Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES 12 SP1, SLES 12 SP2, 12 SP3)
 
 ```diff
 @@ -37,10 +37,10 @@
