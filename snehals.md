@@ -23,7 +23,8 @@ _**General Notes:**_
 		
 *  SLES (12 SP1, 12 SP2, 12 SP3)
 	
-	```			
+	```
+        sudo zypper update			
 	sudo zypper in java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch    
        
        sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
