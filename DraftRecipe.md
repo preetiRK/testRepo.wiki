@@ -150,7 +150,7 @@ _**General Notes:**_
 	-)
 	+local_repository(
 	+  name = "envoy",
-	+  path = "/test/home/envoy",
+	+  path = "/home/test/envoy",
 	+ )
 
 	 load("@envoy//bazel:repositories.bzl", "envoy_dependencies")
