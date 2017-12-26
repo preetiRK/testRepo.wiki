@@ -192,13 +192,7 @@ _**General Notes:**_
 	-http_archive(
 	-    name = "envoy",
 	-    strip_prefix = "envoy-" + ENVOY_SHA,
-	-    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
-	+#http_archive(
-	+#    name = "envoy",
-	+#    strip_prefix = "envoy-" + ENVOY_SHA,
-	+#    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
-	+#)
-	+
+	-    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",	
 	+local_repository(
 	+  name = "envoy",
 	+  path = "/<source_root>/envoy",
@@ -212,12 +206,7 @@ _**General Notes:**_
 	-git_repository(
 	-    name = "io_bazel_rules_go",
 	-    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
-	-    remote = "https://github.com/bazelbuild/rules_go.git",
-	+#git_repository(
-	+#    name = "io_bazel_rules_go",
-	+#    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
-	+#    remote = "https://github.com/bazelbuild/rules_go.git",
-	+#)
+	-    remote = "https://github.com/bazelbuild/rules_go.git",	
 	+
 	+local_repository(
 	+ name = "io_bazel_rules_go",
