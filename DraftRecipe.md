@@ -13,12 +13,17 @@ _**General Notes:**_
 ## Step 1: Building Istio/Proxy
 #### 1.1) Install dependencies
 
- *  Ubuntu (16.04, 17.04)
+ *  Ubuntu (16.04, 17.04, 17.10)
 	
 	```			
 	sudo apt-get update
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
 	```			
+   
+     For Ubuntu 17.10
+     ```
+      apt-get install rsync
+     ```
 
 #### 1.2)  Build Bazel
 
