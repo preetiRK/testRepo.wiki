@@ -37,6 +37,7 @@ _**General Notes:**_
         sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
         export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
         export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
+        sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
         export LD_LIBRARY_PATH='/opt/gcc/$LIB'
      ```
 
