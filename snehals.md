@@ -61,17 +61,17 @@ _**General Notes:**_
       sudo ln gcc s390x-linux-gnu-gcc
 	```
 
-*  Ubuntu (16.04, 17.04)
+*  Ubuntu (16.04, 17.04, 17.10)
 	
 	```			
 	sudo apt-get update
-	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath      
-       ```
-
-	For Ubuntu 17.10
-       ```
-       apt-get install -y rsync clang
-       ```	
+	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
+	```			
+   
+     For Ubuntu 17.10
+     ```
+      apt-get install -y rsync clang
+     ```
 	
 #### 1.3) export JAVA_HOME for rhel and sles          
 
@@ -136,6 +136,7 @@ _**General Notes:**_
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh`:
 	
     ```diff
+        -VERSION=2.0.5
 	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
 	-tar xf LuaJIT-"$VERSION".tar.gz
 	-cd LuaJIT-"$VERSION"
