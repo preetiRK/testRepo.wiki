@@ -17,7 +17,7 @@ _**General Notes:**_
 *  RHEL (7.1, 7.2, 7.3, 7.4)
 	
 	```			
-	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel  bzip2
+	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel  bzip2 make
 	```			
    
      Build gcc v 6.3.0 from source
