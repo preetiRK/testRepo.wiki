@@ -65,11 +65,13 @@ _**General Notes:**_
 	
 	```			
 	sudo apt-get update
-	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
-        
-        For Ub 17.10 only 
-        sudo apt-get install -y rsync clang
-	```	
+	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath      
+       ```
+
+	For Ubuntu 17.10
+       ```
+       apt-get install -y rsync clang
+       ```	
 	
 #### 1.3) export JAVA_HOME for rhel and sles          
 
@@ -267,19 +269,23 @@ make: *** [build] Error 1
 * Edit file `/<source_root>/proxy/Makefile` to run only ipv4 TCs as ipv6 TCs are not supported:
 
     ```diff    	
-        @@ -34,7 +34,7 @@ clean:       
+	@@ -34,7 +34,7 @@ clean:
+			@bazel clean
 
-        test:
-        -@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
-        +@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  
-        test_envoy:
-        @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
+	 test:
+	-       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
+	+       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only
+
+	 test_envoy:
+			@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
+
     ```
 
-```bash
-cd /<source_root>/proxy
-make test
-```
+* Run the test suite
+   ```bash
+   cd /<source_root>/proxy
+   make test
+   ```
 _**Note:** While running the test suite, some test cases might fail. Rerun them._  
 
 ## References:
