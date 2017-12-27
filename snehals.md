@@ -36,7 +36,9 @@ _**General Notes:**_
   
         sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
         export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-        export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+        export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
+        export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+         
  		
 *  SLES (12 SP1, 12 SP2, 12 SP3)
 	
@@ -64,9 +66,12 @@ _**General Notes:**_
 	```			
 	sudo apt-get update
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
+        
+        For Ub 17.10 only 
+        sudo apt-get install -y rsync clang
 	```	
 	
-#### 1.3) export JAVA_HOME for rhel and sles	
+#### 1.3) export JAVA_HOME for rhel and sles          
 
 #### 1.2)  Build Bazel
 
@@ -156,7 +161,7 @@ _**General Notes:**_
 	 // x86 Classic: reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_EIP]);
 
     ```
-* Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES 12 SP1, SLES 12 SP2, 12 SP3)
+* Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES  and RHEL 7.1)
 
 ```diff
 @@ -37,10 +37,10 @@
@@ -238,20 +243,6 @@ _**General Notes:**_
 	 ) 
     ```
 
-* Edit file `/<source_root>/proxy/Makefile`:
-
-    ```diff    	
-        @@ -34,7 +34,7 @@ clean:       
-
-        test:
-        -@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
-        +@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  
-        test_envoy:
-        @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
-
-
-    ```
-
 #### 1.6) Build istio/proxy
 ```bash
 cd /<source_root>/proxy
@@ -273,6 +264,18 @@ make: *** [build] Error 1
 
 
 ## Step 2:  Execute Test Suite (Optional)
+* Edit file `/<source_root>/proxy/Makefile` to run only ipv4 TCs as ipv6 TCs are not supported:
+
+    ```diff    	
+        @@ -34,7 +34,7 @@ clean:       
+
+        test:
+        -@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
+        +@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  
+        test_envoy:
+        @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
+    ```
+
 ```bash
 cd /<source_root>/proxy
 make test
