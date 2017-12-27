@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Istio/Proxy v 0.4.0 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -53,7 +53,7 @@ _**General Notes:**_
       sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
       sudo ln -s /usr/bin/g++-6 /usr/bin/g++
       sudo ln -s /usr/bin/gcc /usr/bin/cc
-      gcc –version # Should be higher than 4.9    
+      gcc –-version # Should be higher than 4.9    
      ```
 
      Install go
@@ -77,6 +77,13 @@ _**General Notes:**_
      For Ubuntu 17.10
      ```
       apt-get install -y rsync clang
+      Downgrade gcc version to gcc-6
+      sudo apt-get install g++-6
+      sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+      sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+      sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+      sudo ln -s /usr/bin/gcc /usr/bin/cc
+      Check gcc version with command : gcc –-version
      ```
 	
 #### 1.3) export JAVA_HOME for SLES
