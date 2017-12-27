@@ -13,19 +13,20 @@ _**General Notes:**_
 
 ## Step 1: Building Istio/Proxy
 #### 1.1) Install dependencies
+
 *  RHEL (7.1, 7.2, 7.3, 7.4)
 	
 	```			
-	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel  bzip2 
-		
-        Build gcc v 6.3.0 from source
-	
+	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel  bzip2
+	```			
+   
+     Build gcc v 6.3.0 from source
+     ```
         cd /<source_root>/
         wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
         tar -xvzf gcc-6.3.0.tar.gz  
         cd gcc-6.3.0/  
         ./contrib/download_prerequisites  
-
         cd /<source_root>/  
         mkdir gcc_build  
         cd gcc_build/  
@@ -33,33 +34,37 @@ _**General Notes:**_
         make  
         sudo make install  
         export PATH=/opt/gcc/bin:$PATH  
-  
         sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
         export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
         export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
         export LD_LIBRARY_PATH='/opt/gcc/$LIB'
-         
- 		
-*  SLES (12 SP1, 12 SP2, 12 SP3)
+     ```
+
+*   SLES (12 SP1, 12 SP2, 12 SP3)
 	
-	```
-        sudo zypper update			
-	sudo zypper in java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch    
-       
-       sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
-       sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-       sudo ln -s /usr/bin/gcc /usr/bin/cc
-       gcc –version # Should be higher than 4.9    
-	
-	Install GO
-	wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+	```			
+	sudo zypper update			
+	sudo zypper in -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch   
+	```			
+   
+     Create following links
+     ```
+      sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+      sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+      sudo ln -s /usr/bin/gcc /usr/bin/cc
+      gcc –version # Should be higher than 4.9    
+     ```
+
+     Install go
+     ```
+     wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
      chmod ugo+r go1.9.2.linux-s390x.tar.gz
      sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
      export PATH=$PATH:/usr/local/go/bin
-      go version
-      On SLES or RHEL perfom this extra step. cd to the directory where gcc is installed, usually cd /usr/bin, then execute
-      sudo ln gcc s390x-linux-gnu-gcc
-	```
+     go version
+     cd to the directory where gcc is installed, usually cd /usr/bin, then execute
+     sudo ln gcc s390x-linux-gnu-gcc
+     ``` 		
 
 *  Ubuntu (16.04, 17.04, 17.10)
 	
@@ -73,7 +78,7 @@ _**General Notes:**_
       apt-get install -y rsync clang
      ```
 	
-#### 1.3) export JAVA_HOME for rhel and sles          
+#### 1.3) export JAVA_HOME for SLES
 
 #### 1.2)  Build Bazel
 
@@ -136,7 +141,8 @@ _**General Notes:**_
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh`:
 	
     ```diff
-        -VERSION=2.0.5
+       
+	-VERSION=2.0.5
 	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
 	-tar xf LuaJIT-"$VERSION".tar.gz
 	-cd LuaJIT-"$VERSION"
