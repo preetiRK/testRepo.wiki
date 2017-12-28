@@ -1,6 +1,6 @@
-# Building Istio/Proxy
+# Building istio/proxy
 
-The instructions provided below specify the steps to build Istio/Proxy v 0.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build istio/proxy version 0.4.0 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04, 17.10)
@@ -11,7 +11,7 @@ _**General Notes:**_
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building Istio/Proxy
+## Step 1: Building istio/proxy
 #### 1.1) Install dependencies
 
 *  RHEL (7.1, 7.2, 7.3, 7.4)
@@ -43,9 +43,8 @@ _**General Notes:**_
 
 *   SLES (12 SP1, 12 SP2, 12 SP3)
 	
-	```			
-	sudo zypper update			
-	sudo zypper in -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch   
+	```		
+	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch   
 	```			
    
      Create following links
@@ -76,7 +75,8 @@ _**General Notes:**_
    
      For Ubuntu 17.10
      ```
-      apt-get install -y rsync clang
+      sudo apt-get update
+      sudo apt-get install -y rsync clang
       Downgrade gcc version to gcc-6
       sudo apt-get install g++-6
       sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
