@@ -45,15 +45,11 @@ _**General Notes:**_
    
 	```
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch which
+        sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+	sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+	sudo ln -s /usr/bin/gcc /usr/bin/cc
 	```
 
-	* Create the following links to use gcc version 6:  
-
-		```bash
-		sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
-		sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-		sudo ln -s /usr/bin/gcc /usr/bin/cc		
-		```	
 	* Install GO:  
 
 		```bash
@@ -78,15 +74,11 @@ _**General Notes:**_
 	```
 	sudo apt-get update
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath  rsync clang g++-6
+        sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+	sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+	sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+	sudo ln -s /usr/bin/gcc /usr/bin/cc		
 	```
-	* Create the following links to use gcc version 6:  
-
-		```bash
-		sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
-		sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
-		sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-		sudo ln -s /usr/bin/gcc /usr/bin/cc		
-		```	  
 
 #### 1.2)  Build Bazel version 0.8.0
 
