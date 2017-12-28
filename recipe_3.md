@@ -45,7 +45,7 @@ _**General Notes:**_
    
 	```
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch which
-        sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+	sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
 	sudo ln -s /usr/bin/g++-6 /usr/bin/g++
 	sudo ln -s /usr/bin/gcc /usr/bin/cc
 	```
@@ -53,6 +53,7 @@ _**General Notes:**_
 	* Install GO:  
 
 		```bash
+                cd /<source_root>/
 		wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
 		chmod ugo+r go1.9.2.linux-s390x.tar.gz
 		sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
@@ -74,7 +75,7 @@ _**General Notes:**_
 	```
 	sudo apt-get update
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath  rsync clang g++-6
-        sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+	sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
 	sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
 	sudo ln -s /usr/bin/g++-6 /usr/bin/g++
 	sudo ln -s /usr/bin/gcc /usr/bin/cc		
