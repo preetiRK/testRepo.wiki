@@ -53,7 +53,7 @@ _**General Notes:**_
 	* Install GO:  
 
 		```bash
-                cd /<source_root>/
+		cd /<source_root>/
 		wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
 		chmod ugo+r go1.9.2.linux-s390x.tar.gz
 		sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
