@@ -233,6 +233,7 @@ _**General Notes:**_
     cd proxy && git checkout 0.4.0
 ```
 * Edit file `/<source_root>/proxy/WORKSPACE`:
+
    _**Note:** Substitute for /<source_root>/ in the below diff._  
 
     ```diff
