@@ -13,85 +13,89 @@ _**General Notes:**_
 
 ## Step 1: Building istio/proxy
 #### 1.1) Install dependencies
-
-*  RHEL (7.1, 7.2, 7.3, 7.4)
-	
-	```			
+* RHEL (7.1, 7.2, 7.3, 7.4)
+   
+	```
 	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel  bzip2 make
-	```			
+	```
+
+	* Build GCC  6.3.0:  
+
+		```bash
+		cd /<source_root>/
+		wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
+		tar -xvzf gcc-6.3.0.tar.gz  
+		cd gcc-6.3.0/  
+		./contrib/download_prerequisites  
+		cd /<source_root>/  
+		mkdir gcc_build  
+		cd gcc_build/  
+		../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
+		make  
+		sudo make install  
+		export PATH=/opt/gcc/bin:$PATH  
+		sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+		export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+		export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
+		sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
+		export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+		```	
+
+* SLES (12 SP1, 12 SP2, 12 SP3)
    
-     Build gcc v 6.3.0 from source
-     ```
-        cd /<source_root>/
-        wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
-        tar -xvzf gcc-6.3.0.tar.gz  
-        cd gcc-6.3.0/  
-        ./contrib/download_prerequisites  
-        cd /<source_root>/  
-        mkdir gcc_build  
-        cd gcc_build/  
-        ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
-        make  
-        sudo make install  
-        export PATH=/opt/gcc/bin:$PATH  
-        sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-        export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-        export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
-        sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
-        export LD_LIBRARY_PATH='/opt/gcc/$LIB'
-     ```
+	```
+	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch
+	```
 
-*   SLES (12 SP1, 12 SP2, 12 SP3)
-	
-	```		
-	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch   
-	```			
+	* Create the following links to use gcc version 6:  
+
+		```bash
+		sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+		sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+		sudo ln -s /usr/bin/gcc /usr/bin/cc
+		gcc –-version # Should be higher than 4.9    
+		```	
+	* Install go:  
+
+		```bash
+		wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+		chmod ugo+r go1.9.2.linux-s390x.tar.gz
+		sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
+		export PATH=$PATH:/usr/local/go/bin
+		go version
+		cd to the directory where gcc is installed, usually cd /usr/bin, then execute
+		sudo ln gcc s390x-linux-gnu-gcc  
+		```
+	* Set JAVA_HOME:  
+
+		```bash
+		export JAVA_HOME=  TODO
+		```
+
+* Ubuntu (16.04, 17.04)
    
-     Create following links
-     ```
-      sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
-      sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-      sudo ln -s /usr/bin/gcc /usr/bin/cc
-      gcc –-version # Should be higher than 4.9    
-     ```
-
-     Install go
-     ```
-     wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
-     chmod ugo+r go1.9.2.linux-s390x.tar.gz
-     sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
-     export PATH=$PATH:/usr/local/go/bin
-     go version
-     cd to the directory where gcc is installed, usually cd /usr/bin, then execute
-     sudo ln gcc s390x-linux-gnu-gcc
-     ``` 		
-
-*  Ubuntu (16.04, 17.04)
-	
-	```			
+	```
 	sudo apt-get update
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
-	```			
-   
-*  Ubuntu (17.10)
-     ```
-      sudo apt-get update
-      sudo apt-get install -y git openjdk-8-jdk pkg-config zip zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath  rsync clang g++-6
-     ```     
-   
-     Create the following links to use gcc version 6
-     ```
-      sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
-      sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
-      sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-      sudo ln -s /usr/bin/gcc /usr/bin/cc
-      Check gcc version with command : gcc –-version  
-     ```
+	```
 
-	
-#### 1.3) export JAVA_HOME for SLES
+* Ubuntu (17.10)
+   
+	```
+	sudo apt-get update
+	sudo apt-get install -y git openjdk-8-jdk pkg-config zip zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath  rsync clang g++-6
+	```
+	* Create the following links to use gcc version 6:  
 
-#### 1.2)  Build Bazel
+		```bash
+		sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+		sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+		sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+		sudo ln -s /usr/bin/gcc /usr/bin/cc
+		Check gcc version with command : gcc –-version  
+		```	  
+
+#### 1.2)  Build Bazel version 0.8.0
 
 * Download Bazel 
   ```shell
@@ -116,7 +120,7 @@ _**General Notes:**_
   + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
   ```  	
   
-#### 1.3) Download source code of Envoy
+#### 1.3) Download source code of envoyproxy/envoy
 
 ```bash
     cd /<source_root>/
@@ -181,7 +185,7 @@ _**General Notes:**_
 	 // x86 Classic: reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_EIP]);
 
     ```
-* Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES  and RHEL 7.1)
+* Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES and RHEL)
 
 ```diff
 @@ -37,10 +37,10 @@
@@ -202,7 +206,7 @@ _**General Notes:**_
 
 ```
  
-#### 1.4) Download source code of rules_go
+#### 1.4) Download source code of bazelbuild/rules_go version 0.8.0
 ```bash
     cd /<source_root>/
     git clone https://github.com/bazelbuild/rules_go.git
@@ -222,7 +226,7 @@ _**General Notes:**_
 	"COMPILER_PATH": linker_path
 	}
     ```
-#### 1.5) Download source code of istio/proxy
+#### 1.5) Download source code of istio/proxy version 0.4.0
 ```bash
     cd /<source_root>/
     git clone https://github.com/istio/proxy.git
@@ -281,7 +285,6 @@ INFO: Elapsed time: 697.338s
 Makefile:25: recipe for target 'build' failed
 make: *** [build] Error 1
 ```
-
 
 ## Step 2:  Execute Test Suite (Optional)
 * Edit file `/<source_root>/proxy/Makefile` to run only ipv4 test cases as ipv6 ones are not supported:
