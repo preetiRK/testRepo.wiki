@@ -141,20 +141,22 @@ _**General Notes:**_
     ```
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh`:
 	
-    ```diff
-       
-	-VERSION=2.0.5
-	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	-tar xf LuaJIT-"$VERSION".tar.gz
-	-cd LuaJIT-"$VERSION"
-	
-	+#wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	+#tar xf LuaJIT-"$VERSION".tar.gz
-	+#cd LuaJIT-"$VERSION"
+    ```diff 
+    @@ -2,11 +2,9 @@
 
-	+git clone https://github.com/linux-on-ibm-z/LuaJIT.git
-	+cd LuaJIT
-	+git checkout v2.1
+    set -e
+
+    -VERSION=2.0.5
+    -
+    -wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
+    -tar xf LuaJIT-"$VERSION".tar.gz
+    -cd LuaJIT-"$VERSION"
+    +git clone https://github.com/linux-on-ibm-z/LuaJIT.git
+    +cd LuaJIT
+    +git checkout v2.1
+    
+    # Fixup Makefile with things that cannot be set via env var.
+    cat > ../luajit_make.diff << EOF
 
     ```
 * Edit file `/<source_root>/envoy/source/exe/signal_action.cc`:
