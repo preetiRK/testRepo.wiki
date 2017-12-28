@@ -16,7 +16,7 @@ _**General Notes:**_
 * RHEL (7.1, 7.2, 7.3, 7.4)
    
 	```
-	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel  bzip2 make
+	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
 	```
 
 	* Build GCC  6.3.0:  
@@ -44,7 +44,7 @@ _**General Notes:**_
 * SLES (12 SP1, 12 SP2, 12 SP3)
    
 	```
-	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch
+	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch which
 	```
 
 	* Create the following links to use gcc version 6:  
@@ -52,10 +52,9 @@ _**General Notes:**_
 		```bash
 		sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
 		sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-		sudo ln -s /usr/bin/gcc /usr/bin/cc
-		gcc –-version # Should be higher than 4.9    
+		sudo ln -s /usr/bin/gcc /usr/bin/cc		
 		```	
-	* Install go:  
+	* Install GO:  
 
 		```bash
 		wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
@@ -65,12 +64,7 @@ _**General Notes:**_
 		go version
 		cd to the directory where gcc is installed, usually cd /usr/bin, then execute
 		sudo ln gcc s390x-linux-gnu-gcc  
-		```
-	* Set JAVA_HOME:  
-
-		```bash
-		export JAVA_HOME=  TODO
-		```
+		```	
 
 * Ubuntu (16.04, 17.04)
    
@@ -79,7 +73,7 @@ _**General Notes:**_
 	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
 	```
 
-* Ubuntu (17.10)
+* Ubuntu 17.10
    
 	```
 	sudo apt-get update
@@ -91,8 +85,7 @@ _**General Notes:**_
 		sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
 		sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
 		sudo ln -s /usr/bin/g++-6 /usr/bin/g++
-		sudo ln -s /usr/bin/gcc /usr/bin/cc
-		Check gcc version with command : gcc –-version  
+		sudo ln -s /usr/bin/gcc /usr/bin/cc		
 		```	  
 
 #### 1.2)  Build Bazel version 0.8.0
