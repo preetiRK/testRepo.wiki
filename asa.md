@@ -1,6 +1,6 @@
-# Building istio/proxy
+# Building Istio/proxy
 
-The instructions provided below specify the steps to build istio/proxy version 0.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Istio/proxy version 0.4.0 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04, 17.10)
@@ -11,7 +11,7 @@ _**General Notes:**_
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building istio/proxy
+## Step 1: Building Istio/proxy
 #### 1.1) Install dependencies
 * RHEL (7.1, 7.2, 7.3, 7.4)
    
@@ -214,7 +214,7 @@ _**General Notes:**_
 	"COMPILER_PATH": linker_path
 	}
     ```
-#### 1.5) Download source code of istio/proxy version 0.4.0
+#### 1.5) Download source code of Istio/proxy version 0.4.0
 ```bash
     cd /<source_root>/
     git clone https://github.com/istio/proxy.git
@@ -256,7 +256,7 @@ _**General Notes:**_
 	 ) 
     ```
 
-#### 1.6) Build istio/proxy
+#### 1.6) Build Istio/proxy
 ```bash
 cd /<source_root>/proxy
 make build
