@@ -106,7 +106,7 @@ _**General Notes:**_
   + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
   ```  	
   
-#### 1.3) Download source code of envoyproxy/envoy
+#### 1.3) Download source code of envoy
 
 ```bash
     cd /<source_root>/
