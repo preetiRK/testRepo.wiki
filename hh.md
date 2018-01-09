@@ -1,9 +1,9 @@
 # Building MaxScale
 
-The instructions provided below specify the steps to build MaxScale 2.2 on Linux on IBM Z for following ditro:
-* RHEL (7.2,7.3,7.4)
-* SLES (12,12 SP1,12 SP2,12 SP3)
-* Ubuntu (16.04,17.04)
+The instructions provided below specify the steps to build MaxScale version 2.2 on Linux on IBM Z for following distributions:
+* RHEL (7.2, 7.3, 7.4)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -12,14 +12,14 @@ _**General Notes:**_
 
 ### 1. Install the Build Dependencies
 
-*  RHEL (7.2,7.3,7.4)
+*  RHEL (7.2, 7.3, 7.4)
 
-         yum install  flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils  
+         yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils  
          sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel 
          libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x  
          pamdevel.s390x pam.s390x pam-devel.s390 redhat-lsb.s390x gnutls-devel.s390x 
 
-*  SLES (12,12 SP1,12 SP2,12 SP3)
+*  SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
          zypper install gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libtcmalloc4 
          libvmmalloc1 libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils 
@@ -43,7 +43,7 @@ _**General Notes:**_
 
 ### 2. Build CMake from Source (Only for RHEL 7.2, 7.3, 7.4)
  
-        Building MaxScale on RHEL 7.1,7.2,7.3 needs newer version of CMake - Run the following commands to build and 
+        Building MaxScale on RHEL 7.1, 7.2, 7.3 needs newer version of CMake - Run the following commands to build and 
         install CMake 3.3.0 
             cd /<source_root>/
             wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
@@ -62,7 +62,7 @@ _**General Notes:**_
            cd MaxScale
            git checkout 2.2
 
-*   Only for  RHEL (7.2, 7.3, 7.4), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,17.04)
+*   Only for RHEL (7.2, 7.3, 7.4), SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 17.04)
 
 		cd /<source_root>/MaxScale/pcre2
 		./configure --without-pcre2-jit
