@@ -1,6 +1,6 @@
 # Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build MaxScale version 2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build MariaDB MaxScale version 2.2 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04, 17.10)
@@ -48,9 +48,9 @@ _**General Notes:**_
  sudo gmake install
  ```        
 
-### 3. Build and install MaxScale
+### 3. Build and install MariaDB MaxScale
 
-####   3.1 Clone the MaxScale source code 
+####   3.1 Clone the MariaDB MaxScale source code 
  ```shell
  cd /<source_root>/
  git clone https://github.com/mariadb-corporation/MaxScale.git
@@ -64,7 +64,7 @@ _**General Notes:**_
  ./configure --without-pcre2-jit
  ```
   
-####   3.2 Build and install MaxScale
+####   3.2 Build and install MariaDB MaxScale
 ```shell
  cd /<source_root>/MaxScale
  mkdir build  && cd build
@@ -73,14 +73,14 @@ _**General Notes:**_
  sudo make install
  ```
 
-### 4. Execute MaxScale Test Cases         
+### 4. Execute MariaDB MaxScale Test Cases         
 
 ```shell
  cd /<source_root>/MaxScale/build
  ctest 
  ```          
 		  
-### 5. Start MaxScale
+### 5. Start MariaDB MaxScale
  ```shell
  cd /<source_root>/MaxScale/build
  sudo cp maxscale /usr/local/share/maxscale/
