@@ -1,226 +1,84 @@
-# Building Istio/Proxy
+# Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build Istio/Proxy v 0.4.0 on Linux on IBM Z for following distributions:
-
-* RHEL ( 7.1, 7.2, 7.3, 7.4)
-* SLES ( 12 SP1, 12 SP2, 12 SP3)
+The instructions provided below specify the steps to build MariaDB MaxScale version 2.2 on Linux on IBM Z for following distributions:
+* RHEL (7.1, 7.2, 7.3, 7.4)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04, 17.10)
 
-_**General Notes:**_ 	 
-  * _When following the steps below please use a standard permission user unless otherwise specified._
+_**General Notes:**_      
+* _When following the steps below, please use a standard permission user unless otherwise specified._
 
-  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
+### 1. Install dependencies
 
-## Step 1: Building Istio/Proxy
-#### 1.1) Install dependencies
+* RHEL (7.1)
 
+         sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils slite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x  pam-devel.s390 redhat-lsb.s390x gnutls.s390x valgrind libedit-devel doxygen.s390x 
+		 
+         sudo ln -s /usr/lib64/libgnutls.so.28 /usr/lib64/libgnutls.so
 
- *	RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.2, 7.3, 7.4)
 
-	
- *	SLES (12 SP1, 12 SP2, 12 SP3)
+         sudo yum install flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x
 
- *  Ubuntu (16.04, 17.04)
-	
-	```			
-	sudo apt-get update
-	sudo apt-get install -y git openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential realpath
-	```			
+*  SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
-#### 1.2)  Build Bazel
+         sudo zypper install gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libtcmalloc4 libvmmalloc1 libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libuuid-devel-static libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel 
+		
+* Ubuntu (16.04)
 
-* Download Bazel 
-  ```shell
-   cd /<source_root>/
-   mkdir bazel && cd bazel
-   wget https://github.com/bazelbuild/bazel/releases/download/0.8.0/bazel-0.8.0-dist.zip
-   unzip bazel-0.8.0-dist.zip
-   chmod -R +w .
-  ```
+         sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc mariadb-client libmariadb2 libmariadbd-dev librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules
 
-* Build Bazel
+* Ubuntu (17.04, 17.10)
+                
+         sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc librabbitmq-dev valgrind libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-openssl27 libgnutls28-dev libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules
 
-  ```shell
-  bash ./compile.sh
-  export PATH=$PATH:/<source_root>/bazel/output/
-  ```  
+### 2. Build CMake from Source (Only for RHEL 7.1, 7.2, 7.3, 7.4)
+ On RHEL 7.1, 7.2, 7.3, 7.4, build and install CMake 3.3.0.
 
-  _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space `, add below java options in `scripts/bootstrap/compile.sh`:_  
+ ```shell
+ cd /<source_root>/
+ wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz
+ tar xzf cmake-3.3.0.tar.gz
+ cd cmake-3.3.0
+ export CXX=/usr/bin/g++
+ ./bootstrap --prefix=/usr
+ gmake
+ sudo gmake install
+ ```        
 
-  ```diff
-  - run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
-  + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
-  ```  	
-  
-#### 1.3) Set Environment Variables
-      
+### 3. Build and install MariaDB MaxScale
 
-#### 1.4) Download source code of Envoy
+```shell
+ cd /<source_root>/
+ git clone https://github.com/mariadb-corporation/MaxScale.git
+ cd MaxScale
+ git checkout 2.2
+ cd pcre2
+ ./configure --without-pcre2-jit
+ cd /<source_root>/MaxScale/
+ mkdir build && cd build
+ cmake  -DBUILD_TESTS=Y ..
+ make
+ sudo make install
+ ```
 
-```bash
-    cd /<source_root>/
-    wget https://github.com/envoyproxy/envoy/archive/e593fedc3232fbb694f3ec985567a2c7dff05212.zip
-    unzip e593fedc3232fbb694f3ec985567a2c7dff05212.zip
-    mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy    
-```
+### 4. Execute MariaDB MaxScale Test Cases         
 
-* Modify files mentioned below   
-  Edit file `/<source_root>/envoy/ci/build_container/build_recipes/backward.sh` as per the diff:
-
-    ```diff
-    @@ -6,4 +6,5 @@ VERSION=1.3
-
-	wget -O backward-cpp-$VERSION.tar.gz https://github.com/bombela/backward-cpp/archive/v$VERSION.tar.gz
-	tar xf backward-cpp-$VERSION.tar.gz
-	+sed -i '/uctx->uc_mcontext.regs->nip/a \#elif defined(__s390x__)\n\                error_addr = reinterpret_cast<void*>(uctx->uc_mcontext.psw.addr);' backward-cpp-$VERSION/backward.hpp
-	cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
-    ```
-	
-   Edit file `/<source_root>/envoy/ci/build_container/build_recipes/boringssl.sh` as per the diff:
-	
-    ```diff
-	@@ -7,6 +7,8 @@ COMMIT=68f84f5c40644e029ed066999448696b01caba7a  # chromium-60.0.3112.78
-	 git clone https://boringssl.googlesource.com/boringssl
-	 cd boringssl
-	 git reset --hard $COMMIT
-	+sed -i '/OPENSSL_PNACL/a \#elif defined(__s390x__)\n\#define OPENSSL_64_BIT' include/openssl/base.h
-	+sed -i '/set(ARCH "ppc64le")/a \elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "s390x")\n\  set(ARCH "s390x")' CMakeLists.txt
-	 cmake -DCMAKE_CXX_FLAGS:STRING="${CXXFLAGS} ${CPPFLAGS}" \
-	   -DCMAKE_C_FLAGS:STRING="${CFLAGS} ${CPPFLAGS}" \
-	   -DCMAKE_BUILD_TYPE=RelWithDebInfo .  
-    ```
-   Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh` as per the diff:
-	
-    ```diff
-	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	-tar xf LuaJIT-"$VERSION".tar.gz
-	-cd LuaJIT-"$VERSION"
-	
-	+#wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	+#tar xf LuaJIT-"$VERSION".tar.gz
-	+#cd LuaJIT-"$VERSION"
-
-	+git clone https://github.com/linux-on-ibm-z/LuaJIT.git
-	+cd LuaJIT
-	+git checkout v2.1
-
-    ```
-  Edit file `/<source_root>/envoy/source/exe/signal_action.cc` as per the diff:
-
-    ```diff    	
-	@@ -18,6 +18,8 @@ void SignalAction::sigHandler(int sig, siginfo_t* info, void* context) {
-		 error_pc = reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_RIP]);
-	 #elif defined(__APPLE__) && defined(__x86_64__)
-		 error_pc = reinterpret_cast<void*>(ucontext->uc_mcontext->__ss.__rip);
-	+#elif defined(__s390x__)
-	+    error_pc =  reinterpret_cast<void*>(ucontext->uc_mcontext.psw.addr);
-	 #else
-	 #warning "Please enable and test PC retrieval code for your arch in signal_action.cc"
-	 // x86 Classic: reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_EIP]);
-
-    ```
- 
-#### 1.5) Download source code of rules_go
-```bash
-    cd /<source_root>/
-    git clone https://github.com/bazelbuild/rules_go.git
-    cd rules_go 
-    git checkout 0.8.0
-```
-* Modify file mentioned below   
-  Edit file `/<source_root>/rules_go/go/private/rules/stdlib.bzl` as per the diff:
-
-    ```diff
-   	@@ -59,7 +59,7 @@ def _stdlib_impl(ctx):
-	"GOOS": ctx.attr.goos,
-	"GOARCH": ctx.attr.goarch,
-	"CGO_ENABLED": "1" if ctx.attr.cgo else "0",
-	-"CC": cc_path,
-	+"CC": "/usr/bin/gcc",
-	"CXX": cc_path,
-	"COMPILER_PATH": linker_path
-	}
-    ```
-#### 1.6) Download source code of istio/proxy
-```bash
-    cd /<source_root>/
-    git clone https://github.com/istio/proxy.git
-    cd proxy && git checkout 0.4.0
-```
-* Modify files mentioned below   
-  Edit file `/<source_root>/proxy/WORKSPACE` as per the diff:
-   Note: Substitute for /<source_root>/ in the below diff
-
-    ```diff
-	@@ -34,12 +34,17 @@ bind(
-        actual = "//external:ssl",
-        )
-	-ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
-	+#ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
-
-	-http_archive(
-	-    name = "envoy",
-	-    strip_prefix = "envoy-" + ENVOY_SHA,
-	-    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
-	+#http_archive(
-	+#    name = "envoy",
-	+#    strip_prefix = "envoy-" + ENVOY_SHA,
-	+#    url = "https://github.com/envoyproxy/envoy/archive/" + ENVOY_SHA + ".zip",
-	+#)
-	+
-	+local_repository(
-	+  name = "envoy",
-	+  path = "/<source_root>/envoy",
-	 )
-
-	 load("@envoy//bazel:repositories.bzl", "envoy_dependencies")
-	@@ -54,10 +59,15 @@ load("@envoy_api//bazel:repositories.bzl", "api_dependencies")
-
-	 api_dependencies()
-
-	-git_repository(
-	-    name = "io_bazel_rules_go",
-	-    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
-	-    remote = "https://github.com/bazelbuild/rules_go.git",
-	+#git_repository(
-	+#    name = "io_bazel_rules_go",
-	+#    commit = "9cf23e2aab101f86e4f51d8c5e0f14c012c2161c",  # Oct 12, 2017 (Add `build_external` option to `go_repository`)
-	+#    remote = "https://github.com/bazelbuild/rules_go.git",
-	+#)
-	+
-	+local_repository(
-	+ name = "io_bazel_rules_go",
-	+ path = "/<source_root>/rules_go",
-	 ) 
-    ```
-Edit file `/<source_root>/proxy/Makefile` as per the diff:
-
-    ```diff
-   @@ -34,7 +34,7 @@ clean:
-        @bazel clean
-
-       test:
-       -       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
-       +       @bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only  --
-       test_verbose_timeout_warnings
-
-       test_envoy:
-    ```
-#### 1.7) Build istio/proxy
-```bash
-cd /<source_root>/proxy
-make build
-```
-
-## Step 2:  Execute Test Suite (Optional)
-```bash
-cd /<source_root>/proxy
-make test
-```
-
+```shell
+ cd /<source_root>/MaxScale/build
+ ctest 
+ ```          
+		  
+### 5. Start MariaDB MaxScale
+ ```shell
+ cd /<source_root>/MaxScale/build
+ sudo cp maxscale /usr/local/share/maxscale/
+ sudo cp maxscale.conf  /usr/local/share/maxscale/
+ sudo ./postinst
+ sudo ./maxscale start
+ ```	
+	 
 ## References:
-
-https://github.com/istio/proxy
-https://github.com/istio/istio/blob/master/DEV-GUIDE.md
-
+https://mariadb.com/kb/en/mariadb-enterprise/mariadb-maxscale-22/ 
