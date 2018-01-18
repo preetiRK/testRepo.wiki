@@ -89,3 +89,12 @@ _**General Notes:**_
 ### 4. Execute MaxScale Test Cases         
 
           ctest
+		  
+### 5. Start MaxScale
+
+		 sudo cp maxscale /usr/local/share/maxscale/
+		 sudo cp maxscale.conf  /usr/local/share/maxscale/
+		 sudo ./postinst
+		 sudo ./maxscale start
+## References:
+https://mariadb.com/kb/en/mariadb-enterprise/mariadb-maxscale-22/ 
