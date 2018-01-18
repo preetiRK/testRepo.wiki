@@ -1,4 +1,4 @@
-# Building MaxScale
+# Building MariaDB MaxScale
 
 The instructions provided below specify the steps to build MaxScale version 2.2 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
